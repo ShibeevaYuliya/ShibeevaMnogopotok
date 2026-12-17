@@ -1,0 +1,82 @@
+﻿<Window x:Class="ShibeevaMnogopotok.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShibeevaMnogopotok"
+        mc:Ignorable="d"
+        Title="Сравнение сортировок (многопоточность)" Height="450" Width="650">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="Размер массива:" Margin="3"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding ArraySize,
+        UpdateSourceTrigger=PropertyChanged}" Margin="3"/>
+        <Button Grid.Row="0" Grid.Column="3" Content="Сгенерировать" Command="{Binding
+        GenerateArrayCommand}" Margin="3"/>
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="3">
+            <Label Content="Количество потоков:" VerticalAlignment="Center"/>
+            <ComboBox Width="70" Margin="5,0" ItemsSource="{Binding ThreadOptions}" SelectedItem="{Binding MaxThreads}" 
+                      IsEnabled="{Binding CanChangeThreadCount}"/>
+            <Button Content="Прервать все сортировки" Command="{Binding CancelAllCommand}" Margin="10,0" Padding="8,3"/>
+        </StackPanel>
+        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Text="{Binding OriginalArrayString}"
+        Margin="3" TextWrapping="Wrap"/>
+        <Button Grid.Row="3" Grid.Column="0" Content="Пузырьковая" Command="{Binding
+        BubbleSortCommand}" Margin="3" Width="120"/>
+        <Button Grid.Row="3" Grid.Column="1" Content="Быстрая" Command="{Binding QuickSortCommand}"
+        Margin="3" Width="120"/>
+        <Button Grid.Row="3" Grid.Column="2" Content="Вставками" Command="{Binding
+        InsertionSortCommand}" Margin="3" Width="120"/>
+        <Button Grid.Row="3" Grid.Column="3" Content="Шейкерная" Command="{Binding
+        CocktailSortCommand}" Margin="3" Width="120"/>
+        <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Text="{Binding BubbleSortResult}"
+        Margin="3" TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4" Text="{Binding QuickSortResult}"
+        Margin="3" TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="4" Text="{Binding InsertionSortResult}"
+        Margin="3" TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="4" Text="{Binding CocktailSortResult}"
+        Margin="3" TextWrapping="Wrap"/>
+        <ProgressBar Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="4" Value="{Binding BubbleProgress}" 
+                     Maximum="100" Height="20" Margin="3"/>
+
+        <ProgressBar Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="4" Value="{Binding QuickProgress}"             
+                     Maximum="100" Height="20" Margin="3"/>
+
+        <ProgressBar Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="4" Value="{Binding InsertionProgress}"              
+                     Maximum="100" Height="20" Margin="3"/>
+
+        <ProgressBar Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="4" Value="{Binding CocktailProgress}"              
+                     Maximum="100" Height="20" Margin="3"/>
+        <TextBlock Grid.Row="12" Grid.Column="0" Grid.ColumnSpan="4" Text="{Binding TotalComparisons}"
+        Margin="3" FontWeight="Bold"/>
+
+        <Button Grid.Row="13" Grid.Column="0" Grid.ColumnSpan="4" Content="Все на общем массиве"
+        Command="{Binding SortSharedArrayCommand}" HorizontalAlignment="Center" Margin="3,10,3,3"/>
+    </Grid>
+</Window>
